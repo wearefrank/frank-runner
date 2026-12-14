@@ -80,7 +80,7 @@ if not exist "%JDK_17_DIR%" (
 if not exist "%JDK_21_DIR%" (
 	set RUN_INSTALL=true
 )
-if not exist "%~dp0build\apache-maven-3.10.2" (
+if not exist "%~dp0build\apache-maven-3.10.3" (
 	set RUN_INSTALL=true
 )
 set JAVA_HOME=%JDK_25_DIR%
@@ -88,5 +88,5 @@ set ANT_HOME=%~dp0build\apache-ant-1.10.18
 if "%RUN_INSTALL%" == "true" (
 	call "%~dp0build\apache-ant-1.10.18\bin\ant" -emacs -buildfile "%~dp0build.xml" install
 )
-set PATH=%JAVA_HOME%\bin;%ANT_HOME%\bin;%~dp0build\apache-maven-3.10.2\bin;%PATH%
-C:\Windows\System32\cmd.exe /k "echo JAVA : %JAVA_HOME%& echo ANT  : %ANT_HOME%& echo MAVEN: %~dp0build\apache-maven-3.10.2"
+set PATH=%JAVA_HOME%\bin;%ANT_HOME%\bin;%~dp0build\apache-maven-3.10.3\bin;%PATH%
+C:\Windows\System32\cmd.exe /k "echo JAVA : %JAVA_HOME%& echo ANT  : %ANT_HOME%& echo MAVEN: %~dp0build\apache-maven-3.10.3"
