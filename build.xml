@@ -345,7 +345,7 @@
 		<property name="frankflow.version" value="${frankflow.metadata.versioning.release}" if:set="frankflow.metadata.versioning.release"/>
 		<property name="frankflow.version" value="3.0.0-20250402.135324"/><!-- will be used when metadata xml download failed (which will not be retried for one hour) -->
 		<condition property="frankflow.war" value="frank-flow-webapp-${frankflow.version}.war"><matches string="${ff.version}" pattern="^([8]\.[01]).*$"/></condition>
-		<condition property="frankflow.url" value="https://nexus.frankframework.org/repository/releases/org/ibissource/frank-flow-webapp/${frankflow.version}/${frankflow.war}"><matches string="${ff.version}" pattern="^([8]\.[01]).*$"/></condition>
+		<condition property="frankflow.url" value="https://nexus.frankframework.org/repository/public/org/ibissource/frank-flow-webapp/${frankflow.version}/${frankflow.war}"><matches string="${ff.version}" pattern="^([8]\.[01]).*$"/></condition>
 		<property name="frankflow.war" value="frank-flow-${frankflow.version}.war"/>
 		<property name="frankflow.url" value="https://nexus.frankframework.org/repository/frank-flow/org/frankframework/frank-flow/${frankflow.version}/${frankflow.war}"/>
 
