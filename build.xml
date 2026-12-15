@@ -332,7 +332,7 @@
 			</condition>
 		</fail>
 		<property name="ff.war" value="frankframework-webapp-${ff.version}.war"/>
-		<property name="ff.url" value="https://nexus.frankframework.org/repository/public/org/frankframework/frankframework-webapp/${ff.version}/${ff.war}"/>
+		<property name="ff.url" value="https://nexus.frankframework.org/repository/releases/org/frankframework/frankframework-webapp/${ff.version}/${ff.war}"/>
 		<property name="ff.maven.central.url" value="https://repo1.maven.org/maven2/org/frankframework/frankframework-webapp/${ff.version}/${ff.war}"/>
 
 		<condition property="frankflow.get.metadata"><and><not><resourceexists><file file="${download.dir}/metadata/frank-flow/maven-metadata-${get.metadata.tstamp}.txt"/></resourceexists></not><not><isset property="frankflow.version"/></not></and></condition>
@@ -345,7 +345,7 @@
 		<property name="frankflow.version" value="${frankflow.metadata.versioning.release}" if:set="frankflow.metadata.versioning.release"/>
 		<property name="frankflow.version" value="3.0.0-20250402.135324"/><!-- will be used when metadata xml download failed (which will not be retried for one hour) -->
 		<condition property="frankflow.war" value="frank-flow-webapp-${frankflow.version}.war"><matches string="${ff.version}" pattern="^([8]\.[01]).*$"/></condition>
-		<condition property="frankflow.url" value="https://nexus.frankframework.org/repository/public/org/ibissource/frank-flow-webapp/${frankflow.version}/${frankflow.war}"><matches string="${ff.version}" pattern="^([8]\.[01]).*$"/></condition>
+		<condition property="frankflow.url" value="https://nexus.frankframework.org/repository/releases/org/ibissource/frank-flow-webapp/${frankflow.version}/${frankflow.war}"><matches string="${ff.version}" pattern="^([8]\.[01]).*$"/></condition>
 		<property name="frankflow.war" value="frank-flow-${frankflow.version}.war"/>
 		<property name="frankflow.url" value="https://nexus.frankframework.org/repository/frank-flow/org/frankframework/frank-flow/${frankflow.version}/${frankflow.war}"/>
 
@@ -1203,7 +1203,7 @@
 		<property name="get.metadata.ignoreerrors" value="true"/>
 		<mkdir dir="${download.dir}/metadata/"/>
 		<condition property="get.metadata"><not><resourceexists><file file="${download.dir}/metadata/maven-metadata-${get.metadata.tstamp}.txt"/></resourceexists></not></condition>
-		<progressbarget src="https://nexus.frankframework.org/repository/public/org/frankframework/frankframework-webapp/maven-metadata.xml" dest="${download.dir}/metadata/maven-metadata-tmp.xml" maxtime="${get.metadata.maxtime}" ignoreerrors="${get.metadata.ignoreerrors}" verbose="on" if:set="get.metadata"/>
+		<progressbarget src="https://nexus.frankframework.org/repository/releases/org/frankframework/frankframework-webapp/maven-metadata.xml" dest="${download.dir}/metadata/maven-metadata-tmp.xml" maxtime="${get.metadata.maxtime}" ignoreerrors="${get.metadata.ignoreerrors}" verbose="on" if:set="get.metadata"/>
 		<move file="${download.dir}/metadata/maven-metadata-tmp.xml" tofile="${download.dir}/metadata/maven-metadata.xml" failonerror="false" quiet="true"/>
 		<xmlproperty file="${download.dir}/metadata/maven-metadata.xml"/>
 		<antcall target="extract.stable.version"/>
