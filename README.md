@@ -630,7 +630,7 @@ ff.version=7.6-20200306.163142
 
 Check the following url to find 8.0 and higher versions:
 
-https://nexus.frankframework.org/service/rest/repository/browse/public/org/frankframework/frankframework-webapp/
+https://nexus.frankframework.org/service/rest/repository/browse/releases/org/frankframework/frankframework-webapp/
 
 Previous versions can be found at:
 
