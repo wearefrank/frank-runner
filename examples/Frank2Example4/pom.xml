@@ -46,7 +46,7 @@
 		<repository>
 			<id>ibissource</id>
 			<name>Ibissource</name>
-			<url>https://nexus.frankframework.org/content/repositories/public</url>
+			<url>https://nexus.frankframework.org/repository/releases</url>
 		</repository>
 	</repositories>
 
